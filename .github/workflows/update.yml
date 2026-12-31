@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add repositories.json state.json apps.json
+          git add repositories.json state.json apps.json icons
           if ! git diff --cached --quiet; then
             git commit -m 'Update IPA source'
             git push origin HEAD:main

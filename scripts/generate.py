@@ -13,6 +13,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
+from icons import extract_icon, default_icon
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
@@ -95,7 +96,7 @@ def validate_asset_url(repo, url):
         raise ValueError("不可信或非官方 Release IPA 下载地址")
     return url
 
-def ipa_info(file):
+def ipa_info(file, icon_dir=None):
     with zipfile.ZipFile(file) as z:
         matches = [i for i in z.infolist() if PLIST_RE.fullmatch(i.filename)]
         if len(matches) != 1:
@@ -121,10 +122,15 @@ def ipa_info(file):
     platforms = p.get("CFBundleSupportedPlatforms")
     if isinstance(platforms,list) and "iPhoneOS" not in platforms:
         raise ValueError("不是 iOS IPA")
-    return {"bundleIdentifier":bundle,"name":str(name)[:120],"version":version,
+    result={"bundleIdentifier":bundle,"name":str(name)[:120],"version":version,
             "buildVersion":build,"minOSVersion":str(minos) if re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,3}",str(minos)) else ""}
+    if icon_dir is not None:
+        file.seek(0)
+        with zipfile.ZipFile(file) as z:
+            result.update(extract_icon(z,info.filename,p,bundle,icon_dir))
+    return result
 
-def get_asset(repo, asset):
+def get_asset(repo, asset, icon_dir=None):
     url = validate_asset_url(repo, asset["browser_download_url"])
     expected = int(asset["size"])
     if expected <= 0 or expected > MAX_IPA:
@@ -149,7 +155,7 @@ def get_asset(repo, asset):
         if str(asset.get("digest") or "").startswith("sha256:") and asset["digest"].lower() != "sha256:"+digest:
             raise ValueError("GitHub SHA-256 校验失败")
         tmp.seek(0)
-        result = ipa_info(tmp)
+        result = ipa_info(tmp, icon_dir if icon_dir is not None else ROOT/"icons")
     return result | {"sha256":digest,"size":size,"downloadURL":url}
 
 def version_key(v):
@@ -213,7 +219,7 @@ def refresh_repo(cfg, old, github=gh_json, downloader=get_asset):
             # Asset ID + updated_at + size detects replacement under a rolling tag.
             key = f'{asset["id"]}:{asset.get("updated_at","")}:{asset["size"]}'
             try:
-                if key in cache:
+                if key in cache and "iconStatus" in cache[key]:
                     meta=dict(cache[key])
                 else:
                     meta=downloader(repo,asset)
@@ -255,9 +261,11 @@ def build_source(config,state,source_repo="",branch="main"):
             if rec["minOSVersion"]: item["minOSVersion"]=rec["minOSVersion"]
             version_data.append(item)
         owner=repo.split("/")[0]
+        icon=next((rec["iconPath"] for rec in records if rec.get("iconStatus")=="verified" and rec.get("iconPath")),"icons/default.png")
+        icon_url=f"https://raw.githubusercontent.com/{source_repo}/{branch}/{icon}" if source_repo else icon
         app={"name":v["name"],"bundleIdentifier":v["bundleIdentifier"],"developerName":owner,
              "localizedDescription":"GitHub Releases · "+repo,
-             "iconURL":"https://github.com/"+owner+".png","versions":version_data,
+             "iconURL":icon_url,"versions":version_data,
              "version":v["version"],"versionDate":v["date"],"versionDescription":v["localizedDescription"],
              "downloadURL":v["downloadURL"],"size":v["size"]}
         # If duplicate bundle IDs appear, choose highest verified version/build;
@@ -279,6 +287,7 @@ def main():
     p=args.root
     config=json_load(p/"repositories.json",{})
     state=json_load(p/"state.json",{})
+    default_icon(p/"icons")
     out={}
     seen=set()
     for cfg in config.get("repositories",[]):
@@ -286,7 +295,7 @@ def main():
         key=repo.lower()
         if key in seen: raise ValueError("重复仓库："+repo)
         seen.add(key)
-        out[key]=refresh_repo(cfg,state.get(key,{}))
+        out[key]=refresh_repo(cfg,state.get(key,{}),downloader=lambda r,a:get_asset(r,a,p/"icons"))
         print(repo, out[key]["status"],flush=True)
         # Checkpoint after each repo so a future run can reuse verified assets.
         json_write(p/"state.json",state | out)

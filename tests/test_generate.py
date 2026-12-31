@@ -18,7 +18,7 @@ def asset(id,name="App.ipa",size=123,updated="2026-12-30T12:00:00Z"):
 def release(id,*assets,pre=False):
     return {"id":id,"published_at":f"2026-12-{id:02}T10:00:00Z","draft":False,"prerelease":pre,"tag_name":f"v{id}","assets":list(assets)}
 def download(repo,a):
-    return ipa_info(synthetic_ipa("1.0."+str(a["id"])))|{"size":a["size"],"sha256":"a"*64,"downloadURL":a["browser_download_url"]}
+    return ipa_info(synthetic_ipa("1.0."+str(a["id"])))|{"iconStatus":"missing","size":a["size"],"sha256":"a"*64,"downloadURL":a["browser_download_url"]}
 CFG={"repo":"test/app","asset_filter":"","prerelease":False}
 class Tests(unittest.TestCase):
     def test_plist(self):

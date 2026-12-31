@@ -7,7 +7,7 @@
       "bundleIdentifier": "com.sociart.fpsync",
       "developerName": "soci-art",
       "localizedDescription": "GitHub Releases · soci-art/3uFPSync-iOS",
-      "iconURL": "https://github.com/soci-art.png",
+      "iconURL": "https://raw.githubusercontent.com/LitchiCherry/ipa-source/main/icons/com.sociart.fpsync-d05327deccbd3e26.png",
       "versions": [
         {
           "version": "1.1.0",
@@ -51,7 +51,7 @@
       "bundleIdentifier": "com.huami.facet",
       "developerName": "huami1314",
       "localizedDescription": "GitHub Releases · huami1314/Facet",
-      "iconURL": "https://github.com/huami1314.png",
+      "iconURL": "https://raw.githubusercontent.com/LitchiCherry/ipa-source/main/icons/com.huami.facet-ec81dc4a315db4be.png",
       "versions": [
         {
           "version": "0.4.12",
@@ -95,7 +95,7 @@
       "bundleIdentifier": "com.wqguard.app",
       "developerName": "Kianuni",
       "localizedDescription": "GitHub Releases · Kianuni/WQGuard",
-      "iconURL": "https://github.com/Kianuni.png",
+      "iconURL": "https://raw.githubusercontent.com/LitchiCherry/ipa-source/main/icons/com.wqguard.app-a635ae676d19be92.png",
       "versions": [
         {
           "version": "1.4.2",

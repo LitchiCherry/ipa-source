@@ -12,6 +12,8 @@
         "version": "1.1.0",
         "buildVersion": "2",
         "minOSVersion": "15.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.sociart.fpsync-d05327deccbd3e26.png",
         "sha256": "541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721",
         "size": 9889565,
         "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
@@ -28,6 +30,8 @@
         "version": "1.0.9",
         "buildVersion": "5",
         "minOSVersion": "15.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.sociart.fpsync-d05327deccbd3e26.png",
         "sha256": "8cf0f70929889e68c4c13bb6dc424536ba78160e431ea7f67268d153077a73b1",
         "size": 9883592,
         "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
@@ -44,6 +48,8 @@
         "version": "1.0.8",
         "buildVersion": "5",
         "minOSVersion": "15.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.sociart.fpsync-d05327deccbd3e26.png",
         "sha256": "0b6d08e36b53e3588ff3aae1d3e7596f24ca9f0eff1c7be0139ead6787b169bf",
         "size": 10494332,
         "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.8/3uFPSync-iOS-1.0.8-unsigned.ipa",
@@ -56,7 +62,7 @@
       }
     ],
     "status": "正常；最新符合条件的 IPA 已校验",
-    "checked": "2026-12-31T11:50:50+00:00",
+    "checked": "2026-12-31T11:56:53+00:00",
     "latestRelease": "v1.1.0"
   },
   "huami1314/facet": {
@@ -72,6 +78,8 @@
         "version": "0.4.12",
         "buildVersion": "13",
         "minOSVersion": "16.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.huami.facet-ec81dc4a315db4be.png",
         "sha256": "01daf3bec071e8684c18cc034660e96981f3e47d2a205b8522a9e3040d96c39a",
         "size": 4251661,
         "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
@@ -88,6 +96,8 @@
         "version": "0.4.9",
         "buildVersion": "10",
         "minOSVersion": "16.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.huami.facet-ec81dc4a315db4be.png",
         "sha256": "21efd5f5faff677c9e3d1ba31b1dda2123b5348b7e2d891ce482cde9b1b77dcd",
         "size": 4244297,
         "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
@@ -104,6 +114,8 @@
         "version": "0.4.8",
         "buildVersion": "9",
         "minOSVersion": "16.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.huami.facet-ec81dc4a315db4be.png",
         "sha256": "d0df8574ae4ee58021deac3a59711650643b8d69751ec3938ce023f595cc9ae6",
         "size": 4244344,
         "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.8/Facet_0.4.8.ipa",
@@ -116,7 +128,7 @@
       }
     ],
     "status": "正常；最新符合条件的 IPA 已校验",
-    "checked": "2026-12-31T11:50:51+00:00",
+    "checked": "2026-12-31T11:57:06+00:00",
     "latestRelease": "v0.4.12"
   },
   "kianuni/wqguard": {
@@ -132,6 +144,8 @@
         "version": "1.4.2",
         "buildVersion": "31",
         "minOSVersion": "16.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.wqguard.app-a635ae676d19be92.png",
         "sha256": "7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3",
         "size": 3027285,
         "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
@@ -148,6 +162,8 @@
         "version": "1.4.1",
         "buildVersion": "30",
         "minOSVersion": "16.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.wqguard.app-a635ae676d19be92.png",
         "sha256": "bfd24075b99285a0b10c2e9bf9e72c5f09ea8c3d0a748e376594d55c73c240e7",
         "size": 2983702,
         "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.1/WQGuard_v1.4.1.ipa",
@@ -164,6 +180,8 @@
         "version": "1.4.0",
         "buildVersion": "29",
         "minOSVersion": "16.0",
+        "iconStatus": "verified",
+        "iconPath": "icons/com.wqguard.app-a635ae676d19be92.png",
         "sha256": "d690adafc19aab24b450c11d53c49d027344b9c25089366055a2f0c013835e4d",
         "size": 2952060,
         "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.0/WQGuard_v1.4.0.ipa",
@@ -176,7 +194,7 @@
       }
     ],
     "status": "正常；最新符合条件的 IPA 已校验",
-    "checked": "2026-12-31T11:50:51+00:00",
+    "checked": "2026-12-31T11:57:25+00:00",
     "latestRelease": "v1.4.2"
   }
 }
