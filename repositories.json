@@ -1,0 +1,8 @@
+{
+  "name": "Ronny's IPA Source",
+  "repositories": [
+    {"repo":"soci-art/3uFPSync-iOS","asset_filter":"3uFPSync-iOS","prerelease":false},
+    {"repo":"huami1314/Facet","asset_filter":"Facet_","prerelease":false},
+    {"repo":"Kianuni/WQGuard","asset_filter":"WQGuard","prerelease":false}
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "name": "Ronny's IPA Source",
+  "identifier": "com.github.litchicherry.ipa-source",
+  "apps": [
+    {
+      "name": "3uFPSync-iOS",
+      "bundleIdentifier": "com.sociart.fpsync",
+      "developerName": "soci-art",
+      "localizedDescription": "GitHub Releases · soci-art/3uFPSync-iOS",
+      "iconURL": "https://github.com/soci-art.png",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "2",
+          "date": "2026-12-29T09:43:28Z",
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> iOS 15/16 系统如果遇到问题，请更新到[预发行版本](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0-build10)。\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`\n",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
+          "size": 9889565,
+          "sha256": "541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.0.9",
+          "buildVersion": "5",
+          "date": "2026-12-28T17:03:14Z",
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.9.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.9\n\n## 修复内容\n\n- 修复上传安装包中途卡住（常见于进度 80% 附近）的问题\n- 修复取消安装时显示「写入失败」的问题，改为「已取消」\n- 修复连接已断开时 staging 清理误报「文件已由系统清理」的问题\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- 若上传仍中断，续传 3 次仍失败会报错，重试即可",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.9/3uFPSync-iOS-1.0.9-unsigned.ipa",
+          "size": 9883592,
+          "sha256": "8cf0f70929889e68c4c13bb6dc424536ba78160e431ea7f67268d153077a73b1",
+          "minOSVersion": "15.0"
+        },
+        {
+          "version": "1.0.8",
+          "buildVersion": "5",
+          "date": "2026-12-28T06:36:44Z",
+          "localizedDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.0.8.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC、安装取消/进度尚未真机验证。**\n> 遇到问题请及时提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.0.8\n\n## 更新内容\n\n- 支持 **3uTools（c1f2）与 i4（a775）** 双授权路线\n- 内置 LocalDevVPN 同时提供 c1f2 与 a775 版本\n- 手动导入的 IPA 会根据当前授权服务自动处理，支持 c1f2/a775 互转\n- 新增 iOS 15/16 支持：\n  - 通过任意回环（内置回环、LocalDevVPN 或其他反射方案）连接 `10.7.0.1:62078`\n  - 使用 classic pairing file 完成首次授权\n  - classic ATC 支持明文与 TLS\n  - classic AFC 上传 + installation_proxy 安装\n  - 支持安装进度、取消和失败分类\n- iOS 17/18/26/27 保持原有 RSD/RemotePairing 路径，不受 classic 分支影响\n- 授权记录按 3u/i4 分开保存在 Keychain，卸载重装/更换配对文件不丢\n- 支持分别显示 3uTools 与 i4 的首次授权时间\n- 日志与进度：\n  - 3u/i4 动态日志\n  - 6 语言翻译\n  - 上传前清理旧 staging\n  - 128 KB 上传、60 秒超时、取消立即断链\n- 拒绝 c1f2/a775 混合 selector 包\n- 源凭证仅保存在本机 Keychain，日志 UDID 掩码\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径\n- iOS 17/18/26/27：RSD/RemotePairing\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除",
+          "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.0.8/3uFPSync-iOS-1.0.8-unsigned.ipa",
+          "size": 10494332,
+          "sha256": "0b6d08e36b53e3588ff3aae1d3e7596f24ca9f0eff1c7be0139ead6787b169bf",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "version": "1.1.0",
+      "versionDate": "2026-12-29T09:43:28Z",
+      "versionDescription": "简体中文 | [English](https://github.com/soci-art/3uFPSync-iOS/blob/main/docs/RELEASE-1.1.0.en.md)\n\n> [!WARNING]\n> **iOS 15/16 的 classic 首次授权、TLS ATC 仍未真机验证（本次修复依据 issue #16 的日志与代码路径核对）。**\n> iOS 15/16 系统如果遇到问题，请更新到[预发行版本](https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.1.0-build10)。\n> 遇到问题请提交到仓库 issues：https://github.com/soci-art/3uFPSync-iOS/issues\n\n# 3uFPSync-iOS v1.1.0\n\n## 修复内容\n\n### iOS 15/16 授权与安装\n- 修复 iOS 15/16「设备授权 / 重新授权」报 `code=15 InvalidService`（issue #16）：设备授权改为走 classic 回环路径（此前被排除，落入 iOS 17+ 的 CoreDeviceProxy / RSD 路径）；缺 classic 配对或 10.7.0.1:62078 不可达时给出明确提示\n- classic `com.apple.atc` 不再发送 RSDCheckin（该消息只属于 iOS 17+ 的 `.shim.remote` 服务），修复 ATC 帧错位\n- 重新授权完成后直接结束，不再进入 IPA 处理阶段\n- 经典路径安装遇 keybag 授权类失败（`e8008018` / `ApplicationVerificationFailed` / code signature / keybag 等）时，自动执行一次授权同步并重试安装\n- 授权后离线安装：跳过在线授权，阶段/日志显示「使用已保存的设备授权」「已授权，跳过 step2 / ATC / step3 在线认证」\n- classic ATC 的 TLS 读写等待改为 25 s / 15 s（原 8 s），超时统一由 30 s watchdog 判定；明文 ATC 读超时 3 s → 10 s\n- 修复 classic ATC 连接与 AFC socket 未关闭的问题\n- 取消安装时统一显示「已取消」，不再显示底层 socket / AFC 原始错误\n\n### 免 VPN 直连\n- 免 VPN 直连（ldprobe + CoreDeviceProxy）仅限 iOS 26.4 及以上；iOS 17–26.3 复合配对直接走远程配对 + 回环，纯传统配对给出「需要远程配对」提示\n- 主页状态：iOS 17–26.3 显示「免 VPN · 需 iOS 26.4+」；iOS 15/16 显示「iOS 15/16 · 需开启回环」\n\n### 其它\n- 授权状态（首次授权时间）继续保存在 Keychain，按 3u / i4 分开；卸载、重装、更换或清除配对文件不会清除授权状态\n\n## 兼容性\n\n- 最低系统：iOS 15.0\n- iOS 15/16：classic 回环路径（需开启内置回环或 LocalDevVPN，10.7.0.1:62078 可达）\n- iOS 17/18/26/27：RSD / RemotePairing；免 VPN 直连需 iOS 26.4+\n- 无线配对：iOS 27\n\n## 已知限制\n\n- 内置回环需要签名带 NetworkExtension 权限；无权限时使用 LocalDevVPN 或外部回环\n- 其他账户加密的 IPA 需要填写源 FairPlay 凭证\n- aid 路线已移除\n- iOS 15/16 的 classic 首次授权、TLS ATC 尚未真机验证\n\n## 校验\n\nSHA-256（`3uFPSync-iOS-1.1.0-unsigned.ipa`）：\n`541a2833b5d21d0a7b580ccad0c23120d9a5375408a71b494e44949125f3e721`\n",
+      "downloadURL": "https://github.com/soci-art/3uFPSync-iOS/releases/download/v1.1.0/3uFPSync-iOS-1.1.0-unsigned.ipa",
+      "size": 9889565
+    },
+    {
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huami1314",
+      "localizedDescription": "GitHub Releases · huami1314/Facet",
+      "iconURL": "https://github.com/huami1314.png",
+      "versions": [
+        {
+          "version": "0.4.12",
+          "buildVersion": "13",
+          "date": "2026-12-31T08:22:32Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the time colon overlapping the digits next to it with some fonts.\n- Fixed letters, digits, punctuation and Japanese kana sitting slightly off to one side after applying a font.\n- Fixed character size and line spacing adjustments having no effect on English, digits and Japanese.\n\n### Added\n\n- Added a Chinese punctuation spacing adjustment.\n\n---\n\n支持 iOS/iPadOS 27.0–27.2.1。\n\n### 修复\n\n- 修复部分字体的时间冒号与旁边数字重叠的问题。\n- 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n- 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n### 新增\n\n- 新增中文标点间距调整。\n",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+          "size": 4251661,
+          "sha256": "01daf3bec071e8684c18cc034660e96981f3e47d2a205b8522a9e3040d96c39a",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.4.9",
+          "buildVersion": "10",
+          "date": "2026-12-31T03:08:20Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some characters overlapping after applying a font.\n- Fixed some characters showing up as boxes after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分字符重叠的问题。\n- 修复应用字体后部分字符显示为方框的问题。\n",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.9/Facet_0.4.9.ipa",
+          "size": 4244297,
+          "sha256": "21efd5f5faff677c9e3d1ba31b1dda2123b5348b7e2d891ce482cde9b1b77dcd",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "0.4.8",
+          "buildVersion": "9",
+          "date": "2026-12-30T20:09:16Z",
+          "localizedDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed some symbols showing up blank after applying a font.\n\n---\n\n### 修复\n\n- 修复应用字体后部分符号显示为空白的问题。\n",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.8/Facet_0.4.8.ipa",
+          "size": 4244344,
+          "sha256": "d0df8574ae4ee58021deac3a59711650643b8d69751ec3938ce023f595cc9ae6",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "version": "0.4.12",
+      "versionDate": "2026-12-31T08:22:32Z",
+      "versionDescription": "Supports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the time colon overlapping the digits next to it with some fonts.\n- Fixed letters, digits, punctuation and Japanese kana sitting slightly off to one side after applying a font.\n- Fixed character size and line spacing adjustments having no effect on English, digits and Japanese.\n\n### Added\n\n- Added a Chinese punctuation spacing adjustment.\n\n---\n\n支持 iOS/iPadOS 27.0–27.2.1。\n\n### 修复\n\n- 修复部分字体的时间冒号与旁边数字重叠的问题。\n- 修复应用字体后英文、数字、标点和日文假名左右位置略有偏移的问题。\n- 修复字面大小和行距调整对英文、数字和日文不生效的问题。\n\n### 新增\n\n- 新增中文标点间距调整。\n",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+      "size": 4251661
+    },
+    {
+      "name": "WQGuard",
+      "bundleIdentifier": "com.wqguard.app",
+      "developerName": "Kianuni",
+      "localizedDescription": "GitHub Releases · Kianuni/WQGuard",
+      "iconURL": "https://github.com/Kianuni.png",
+      "versions": [
+        {
+          "version": "1.4.2",
+          "buildVersion": "31",
+          "date": "2026-12-23T14:39:25Z",
+          "localizedDescription": "### 更新内容\n\n- 新增 `CVE-2026-114015` 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、`wloc-mitm` 与 `boringfail` 载荷、`com.apple.private.necp*` / `neagent*` 私有网络拦截权限，以及侧载 `NetworkExtension` 隧道配合 `/clls/wloc` 的本机回环劫持元组（支持 Go `__rodata`、Rust `__const` 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（`NetworkExtension:SideloadedTunnel`，留意级），无需声明 App Groups 即可识别含 `packet-tunnel-provider`、`allow-vpn`、`com.apple.networkextension.*` 或 `NEPacketTunnelProvider` 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT `NEHotspot*` 配网应用均保持零误报。\n- 新增 `installation_proxy`（`PluginKitPlugins`）与 `xcrun devicectl`（`appExtensions` / `ExtensionKit`）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 `.systemextension` 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 `v1.4.2`（`Build 31`，53 个 XCTest 套件共 1,040 项自动化测试全部通过）。\n\n### Release Notes (English)\n\n- Added high-risk static and registry detection for `CVE-2026-114015` on-device TLS MITM payloads, covering malformed X.509 leaf `TBSCertificate` stripping routines, `wloc-mitm` and `boringfail` indicators, restricted `com.apple.private.necp*` / `neagent*` entitlements, and split-component `NetworkExtension` + `/clls/wloc` local loopback hijack tuples across Mach-O, Go `__rodata`, and Rust `__const` sections.\n- Added caution-tier detection (`NetworkExtension:SideloadedTunnel`) for non-App-Store and non-TestFlight sideloaded apps and extensions declaring full-traffic tunnel capabilities with zero App Groups, while keeping verified App Store / TestFlight VPN clients, Apple system services, and IoT `NEHotspot*` helpers free of false positives.\n- Extended `LockdownInstProxyClient` and `InstalledAppRegistryScanner` to parse `PluginKitPlugins`, `ExtensionKit` extension attributes, and `devicectl` `appExtensions` snapshots, alongside self-sealed `.systemextension` nested bundle support.\n- Updated multi-client Brotli downgrade shields and test suites to `v1.4.2` (`Build 31`, 1,040 passing tests across 53 XCTest suites).\n\n### 产物校验 (SHA-256)\n\n| 文件 | 大小 / 平台 | SHA-256 |\n|---|---|---|\n| `WQGuard_v1.4.2.ipa` | 2.9 MB | `7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3` |\n| `WQGuard-Brotli-Shield.sgmodule` | Surge | `9c3853cba95335fc32e74cc08e34eb8f9a29856a02dc3b2e3993e2a2ec72f0e3` |\n| `WQGuard-Brotli-Shield.module` | Shadowrocket | `e696f07d38d1e7a30a845d71f81c15bdeec26f70d0a9c3d29f9692fd4cae1c4f` |\n| `WQGuard-Brotli-Shield.conf` | Quantumult X | `5d14a68211afd8d19c529d32294c8f178e9f3966c41fc2da48bb18b8bb13ba3f` |\n| `WQGuard-Brotli-Shield.plugin` | Loon | `da34c10c7a79e2e980fe8e61f901ede115dee8bccfe8301843be45f09ad3e8ad` |\n| `WQGuard-Brotli-Shield.stoverride` | Stash | `0cbae7d5c380e6655ee8b8e74c213c0f9ee9dffcefa9a2f1f6f55a0be831432f` |",
+          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+          "size": 3027285,
+          "sha256": "7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.4.1",
+          "buildVersion": "30",
+          "date": "2026-12-23T08:51:39Z",
+          "localizedDescription": "## 🇨🇳 更新说明 (v1.4.1 / Build 30)\n\n- 新增 `0day:hotd0g`（`siriactionsd` / `VoiceShortcuts` 与 `PhotosFileProvider` 跨沙盒任意读写 0day，截至 iOS 27.3.1+ 仍未修复）免 App Group 前置检测，覆盖 `VoiceShortcuts.framework`、`com.apple.siri.VoiceShortcuts.xpc`、`resolveBookmarkData:completion:`、Swift/ObjC 修饰协议符号与剥离符号表 `__objc_classname`、伪造 `fp:/` `PhotosFileProvider` / `FileProvider.LocalStorage` 书签记录、私有权限及跨二进制 `XPC + Bookmark/syscall + sandbox_extension_consume` 行为元组，并对 Apple 原生快捷指令、TestFlight 空数组占位符及合规 `AppIntents` / `FileProvider` / `PhotosUI` 应用保持零误报。\n- 调整固件雷达规则库至 20 项 2026 iOS 漏洞，补齐 `0day:hotd0g` 跨分支未修复状态评估（覆盖 iOS 15.0 至 27.3.1+ 及 26.x / 18.x）。\n- 调整 `CVE-2026-114015`（BoringSSL 与 `Security.framework` 首位畸形叶子证书解析差异）威胁说明与首要处置项，明确提示未升级至 iOS 27.3.1 / 26.7.5 / 18.7.13 的设备将隔空投送（AirDrop）设为「接收关闭」，防止近场攻击者伪造本人 Apple ID 绕过「仅限联系人」免弹窗接收并自动打开 PDF。\n- 修复侧载环境下点击 `App-Prefs:` 系统设置跳转被沙盒拦截时无响应的问题，自动回退打开系统设置，并补齐 Surge 护盾一键导入 URL 参数。\n- 修复 iOS 端导出审计报告时未附带当前固件雷达评估结果的问题，并在 CLI 与 Markdown / 纯文本报告中补充各漏洞已修复版本字段与固件暴露提示。\n- 同步五端防 Brotli 护盾规则版本号至 `1.4.1`，扩充自动化回归测试至 52 个 XCTest 套件共 1,031 项用例。\n\n## 🇺🇸 What's Changed (v1.4.1 / Build 30)\n\n- Added App-Group-independent pre-gate detection for `0day:hotd0g` (`siriactionsd` / `VoiceShortcuts` & `PhotosFileProvider` cross-sandbox escape, unpatched through iOS 27.3.1+), covering `VoiceShortcuts.framework`, `com.apple.siri.VoiceShortcuts.xpc`, `resolveBookmarkData:completion:`, Swift/ObjC mangled protocol symbols and stripped `__objc_classname` entries, forged `fp:/` `PhotosFileProvider` / `FileProvider.LocalStorage` bookmark targets, restricted VoiceShortcuts entitlements, and cross-binary `XPC + Bookmark/syscall + sandbox_extension_consume` tuples with zero false positives on Apple Shortcuts, TestFlight empty entitlement placeholders, and public `AppIntents` / `FileProvider` / `PhotosUI` apps.\n- Expanded `FirmwarePostureEngine` to 20 cataloged 2026 iOS vulnerabilities, tracking `0day:hotd0g` as exposed through iOS 27.3.1+ and all iOS 26.x / 18.x releases.\n- Updated `CVE-2026-114015` (BoringSSL vs. `Security.framework` index-0 malformed-leaf certificate validation mismatch) details and primary mitigation to instruct devices prior to iOS 27.3.1 / 26.7.5 / 18.7.13 to set AirDrop to `Receiving Off`, blocking spoofed self-AirDrop auto-accept and PDF auto-open chains that bypass `Contacts Only`.\n- Fixed silent no-op behavior in `MitigationRowView` when stock sideloaded iOS blocks `App-Prefs:` deep links by falling back to `UIApplication.openSettingsURLString`, and populated the Surge shield one-tap install URL parameter.\n- Attached `firmwarePosture` across all `ScanViewModel` report export paths and added `patchedVersionDescription` and combined firmware exposure alerts to CLI, Markdown, and PlainText reports.\n- Bumped all 5 proxy shield profiles to `#!version=1.4.1` and expanded automated test coverage to 1,031 XCTests across 52 suites.\n\n## 📦 Release Assets & SHA-256 Checksums\n\n| File | Size (Bytes) | SHA-256 |\n|---|---|---|\n| `WQGuard_v1.4.1.ipa` | `2,983,702` | `bfd24075b99285a0b10c2e9bf9e72c5f09ea8c3d0a748e376594d55c73c240e7` |\n| `WQGuard-Brotli-Shield.sgmodule` | `1,930` | `c7ffdd9435d27417876b2c8e5bd9d34d22071dc1ea55f7dbc178417e660cbd40` |\n| `WQGuard-Brotli-Shield.module` | `1,370` | `4c7cea5ca3de7a722665446ef01119f39a3a499738bf4f8970f78ecb38e94475` |\n| `WQGuard-Brotli-Shield.conf` | `1,374` | `bb30448eb511a214918cc890476079f9c61902406c0f0e8051d1065347c12609` |\n| `WQGuard-Brotli-Shield.plugin` | `1,494` | `4a1a697375df3f2fec4415d8a4eefbb6d8bc79a89d8ccf25c1c681f926aab4c4` |\n| `WQGuard-Brotli-Shield.stoverride` | `3,086` | `517af0d9ffae1f574bbc23c951a22c44b03f3e1ffd017eebeeb433217af5b549` |\n",
+          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.1/WQGuard_v1.4.1.ipa",
+          "size": 2983702,
+          "sha256": "bfd24075b99285a0b10c2e9bf9e72c5f09ea8c3d0a748e376594d55c73c240e7",
+          "minOSVersion": "16.0"
+        },
+        {
+          "version": "1.4.0",
+          "buildVersion": "29",
+          "date": "2026-12-22T18:52:31Z",
+          "localizedDescription": "## WQGuard v1.4.0 (Build 29)\n\n### 🇨🇳 核心更新与新增检测能力\n\n1. **SQLite B-Tree / WAL 漏洞载荷与 `MobileBackup` 备份逃逸深度扫描（`CVE-2026-145459` / `BookRestore:WeaponizedSQLiteSeed`）**\n   - 内置纯 Swift 零外部依赖的 **SQLite 3 B-Tree 叶子页、索引页、多页溢出链（Overflow Chain）与 `-wal` / `-journal` 叠加页重组器**（支持 UTF-8、UTF-16LE、UTF-16BE 全编码与最高 `1 GB` 分页对齐流式扫描，全程严守 `O_RDONLY | O_NOFOLLOW` 物理只读不变量）。\n   - 精准检出二进制双参数 `fts3_tokenizer(...)` 指针劫持、`load_extension(...)` 动态扩展加载、跨沙盒 `ATTACH DATABASE` 越界挂载、篡改 `MobileGestalt` 或 `CloudConfigurationDetails.plist` 的恶意 SQL 触发器、包内/容器内伪装 `Manifest.db` 越界域与路径穿越载荷，以及 `<BackupDir>/<2-hex>/<40-hex>` SHA-1 哈希备份目录中的 `BookRestore`（`ZBLDOWNLOADINFO` / `ZBKLIBRARYASSET`）越界覆写种子，对正常 Finder / iTunes 整机备份保持零误报。\n   - 新增私有 `MobileBackup.framework`、`MBManager`、`com.apple.backupd` / `com.apple.mobilebackupd` XPC 服务及 `com.apple.private.mobilebackup*` / `com.apple.private.backupd*` 越权权限静态与注册表审计。\n2. **私有 `TCC.framework` 篡改接口与 `tccd` 竞态绕过检测（`CVE-2026-132413`）**\n   - 覆盖 `PrivateFrameworks/TCC.framework` 静态链接与 `dlopen` / `NSBundle` 动态加载、私有授权写入 SPI（`TCCAccessSetForBundleId`、`TCCAccessSetForPath`、`TCCAccessOverride`、`TCCAccessReset`，含 `dlsym` 运行时解析提取）、`com.apple.tccd` / `com.apple.tccd.system` Mach 服务引用及非官方应用持有的 `com.apple.private.tcc.*` 越权签名声明。\n3. **2026 固件 CVE 暴露评估雷达扩展至 19 项（覆盖至 iOS 27.3 / 27.3.1、26.7.4 / 26.7.5 与 18.7.13）**\n   - 新增 **`CVE-2026-145459`**（SQLite 内存破坏与备份逃逸）、**`CVE-2026-114015`**（WebKit 零点击内存破坏 0day）、**`CVE-2026-145443`**（内核 `IOMobileFrameBuffer` 提权）、**`CVE-2026-132413`**（`tccd` 竞态隐私绕过）、**`CVE-2026-132466`**（ImageIO EXR/TIFF 越界写）与 **`CVE-2026-113928`**（CFNetwork HTTP/3 `Alt-Svc` 内存破坏）多分支精确版本判定与免升级缓解建议。\n4. **双槽 `CSBlob` 跨类型防遮蔽、容器 `O_NOFOLLOW` 遍历与全量回归验证**\n   - 强化 Slot 5 XML 与 Slot 7 CoreEntitlements DER 跨类型占位符防遮蔽合并、`devicectl` 注册表快照签名身份核验、`.ipa` 内隐藏扩展与纯资源 `.bundle` 审计，以及 `ScanSession` 固件态势报告序列化一致性。\n   - 全仓 **51 个 XCTest 测试套件、共计 1,028 项自动化单元与安全回归测试**在严格并发检查下 100% 通过。\n\n---\n\n### 🇺🇸 Highlights & Detection Coverage\n\n1. **SQLite B-Tree / WAL Exploit Scanner & `MobileBackup` Escape Forensics (`CVE-2026-145459` / `BookRestore:WeaponizedSQLiteSeed`)**\n   - Pure-Swift, zero-dependency SQLite 3 B-Tree table/index leaf, multi-page overflow chain, WAL frame, and multi-section rollback journal reconstructor (UTF-8, UTF-16LE, UTF-16BE, and page-aligned streaming up to `1 GB` under strict `O_RDONLY | O_NOFOLLOW` descriptors).\n   - Detects binary 2-argument `fts3_tokenizer(...)` pointer overrides, `load_extension(...)`, out-of-sandbox `ATTACH DATABASE` escapes, `MobileGestalt` / supervision SQL triggers, embedded `Manifest.db` domain/traversal hijacks, weaponized `BookRestore` (`ZBLDOWNLOADINFO` / `ZBKLIBRARYASSET`) seeds across `.ipa`, `.app`, containers, and hashed `<BackupDir>/<2-hex>/<40-hex>` MobileBackup directories (with zero false positives on untampered Finder/iTunes iOS backups), plus `MobileBackup.framework`, `MBManager`, `com.apple.mobilebackupd`, and `com.apple.private.mobilebackup*` entitlements.\n2. **Private `TCC.framework` Mutation SPI & `tccd` Race Bypass Detection (`CVE-2026-132413`)**\n   - Flags static linkage and `dlopen`/`NSBundle`/`dlsym` dynamic resolution of `PrivateFrameworks/TCC.framework`, `TCCAccessSetForBundleId`, `TCCAccessSetForPath`, `TCCAccessOverride`, `TCCAccessReset`, `com.apple.tccd` / `com.apple.tccd.system`, and unauthorized `com.apple.private.tcc.*` entitlements across Mach-O binaries and installed-app registries.\n3. **19-CVE Firmware Posture Radar (Updated Through iOS 27.3 / 27.3.1, 26.7.4 / 26.7.5 & 18.7.13)**\n   - Adds multi-branch version matrices and non-upgrade mitigations for **`CVE-2026-145459`**, **`CVE-2026-114015`**, **`CVE-2026-145443`**, **`CVE-2026-132413`**, **`CVE-2026-132466`**, and **`CVE-2026-113928`**.\n4. **Hardened Dual-Slot `CSBlob` Merging, Container `O_NOFOLLOW` Traversal & Verification**\n   - Hardens cross-type XML/DER entitlement merging, `devicectl` snapshot signer verification, pure-resource `.bundle` and dot-prefixed `.appex` inspection, and `ScanSession` firmware posture report serialization, verified across **1,028 automated unit and security regression tests in 51 XCTest suites**.\n\n---\n\n### 📦 Release Assets & SHA-256 Checksums\n\n| File | Size | SHA-256 |\n| --- | ---: | --- |\n| `WQGuard_v1.4.0.ipa` | `2,952,060 bytes` | `d690adafc19aab24b450c11d53c49d027344b9c25089366055a2f0c013835e4d` |\n| `WQGuard-Brotli-Shield.sgmodule` | `1,930 bytes` | `3934012f522276536f0d82a72241317721adaaea128871b618e04cc62ccd063f` |\n| `WQGuard-Brotli-Shield.module` | `1,370 bytes` | `95655bc7f36f6ae7a41b467242e3d37761223f2534ee92d62984b35724ac8b4a` |\n| `WQGuard-Brotli-Shield.conf` | `1,374 bytes` | `66291fe88ef0ddee0fa43f0998426484e71222ec6cc9cf26be3520d26bf93768` |\n| `WQGuard-Brotli-Shield.plugin` | `1,494 bytes` | `ece43b4af81344e8ae000b27b4f000002c840f7eaae15d5a85233cbf52ead554` |\n| `WQGuard-Brotli-Shield.stoverride` | `3,086 bytes` | `6114d6e3ce1c7dca2cf9014f0a531e8a7c69d6f03b32cc09e81db1aca861e40f` |\n",
+          "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.0/WQGuard_v1.4.0.ipa",
+          "size": 2952060,
+          "sha256": "d690adafc19aab24b450c11d53c49d027344b9c25089366055a2f0c013835e4d",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "version": "1.4.2",
+      "versionDate": "2026-12-23T14:39:25Z",
+      "versionDescription": "### 更新内容\n\n- 新增 `CVE-2026-114015` 本机隧道 TLS 劫持高危检测，覆盖畸形叶子证书剥离特征、`wloc-mitm` 与 `boringfail` 载荷、`com.apple.private.necp*` / `neagent*` 私有网络拦截权限，以及侧载 `NetworkExtension` 隧道配合 `/clls/wloc` 的本机回环劫持元组（支持 Go `__rodata`、Rust `__const` 非 NUL 字符串表及跨组件拆分包）。\n- 新增侧载全机流量隧道前置提醒（`NetworkExtension:SideloadedTunnel`，留意级），无需声明 App Groups 即可识别含 `packet-tunnel-provider`、`allow-vpn`、`com.apple.networkextension.*` 或 `NEPacketTunnelProvider` 的非商店侧载包与未签名扩展；正版 App Store 与 TestFlight 代理客户端、自编译常规 VPN（仅报留意、不误报高危）及 IoT `NEHotspot*` 配网应用均保持零误报。\n- 新增 `installation_proxy`（`PluginKitPlugins`）与 `xcrun devicectl`（`appExtensions` / `ExtensionKit`）已安装隧道扩展权限盘点，同时补齐 Apple 原生网络与共享系统服务、自封签 `.systemextension` 嵌套包兼容。\n- 调整多端防 Brotli 溢出护盾规则与测试套件版本至 `v1.4.2`（`Build 31`，53 个 XCTest 套件共 1,040 项自动化测试全部通过）。\n\n### Release Notes (English)\n\n- Added high-risk static and registry detection for `CVE-2026-114015` on-device TLS MITM payloads, covering malformed X.509 leaf `TBSCertificate` stripping routines, `wloc-mitm` and `boringfail` indicators, restricted `com.apple.private.necp*` / `neagent*` entitlements, and split-component `NetworkExtension` + `/clls/wloc` local loopback hijack tuples across Mach-O, Go `__rodata`, and Rust `__const` sections.\n- Added caution-tier detection (`NetworkExtension:SideloadedTunnel`) for non-App-Store and non-TestFlight sideloaded apps and extensions declaring full-traffic tunnel capabilities with zero App Groups, while keeping verified App Store / TestFlight VPN clients, Apple system services, and IoT `NEHotspot*` helpers free of false positives.\n- Extended `LockdownInstProxyClient` and `InstalledAppRegistryScanner` to parse `PluginKitPlugins`, `ExtensionKit` extension attributes, and `devicectl` `appExtensions` snapshots, alongside self-sealed `.systemextension` nested bundle support.\n- Updated multi-client Brotli downgrade shields and test suites to `v1.4.2` (`Build 31`, 1,040 passing tests across 53 XCTest suites).\n\n### 产物校验 (SHA-256)\n\n| 文件 | 大小 / 平台 | SHA-256 |\n|---|---|---|\n| `WQGuard_v1.4.2.ipa` | 2.9 MB | `7e1e7f160a45b4e9a5153053ff30a229f1d77ab043c102165b7e98c9dc356ba3` |\n| `WQGuard-Brotli-Shield.sgmodule` | Surge | `9c3853cba95335fc32e74cc08e34eb8f9a29856a02dc3b2e3993e2a2ec72f0e3` |\n| `WQGuard-Brotli-Shield.module` | Shadowrocket | `e696f07d38d1e7a30a845d71f81c15bdeec26f70d0a9c3d29f9692fd4cae1c4f` |\n| `WQGuard-Brotli-Shield.conf` | Quantumult X | `5d14a68211afd8d19c529d32294c8f178e9f3966c41fc2da48bb18b8bb13ba3f` |\n| `WQGuard-Brotli-Shield.plugin` | Loon | `da34c10c7a79e2e980fe8e61f901ede115dee8bccfe8301843be45f09ad3e8ad` |\n| `WQGuard-Brotli-Shield.stoverride` | Stash | `0cbae7d5c380e6655ee8b8e74c213c0f9ee9dffcefa9a2f1f6f55a0be831432f` |",
+      "downloadURL": "https://github.com/Kianuni/WQGuard/releases/download/v1.4.2/WQGuard_v1.4.2.ipa",
+      "size": 3027285
+    }
+  ],
+  "news": [],
+  "sourceURL": "https://raw.githubusercontent.com/LitchiCherry/ipa-source/main/apps.json"
+}

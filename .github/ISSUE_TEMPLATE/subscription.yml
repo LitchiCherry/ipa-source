@@ -1,0 +1,35 @@
+name: 添加 / 修改 / 删除 IPA 订阅
+description: 仅仓库所有者的请求会被自动处理
+title: "[IPA] "
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: 操作
+      options:
+        - 添加 / 修改
+        - 删除
+    validations:
+      required: true
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub 仓库
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: asset
+    attributes:
+      label: IPA 资产关键词
+      description: 如一个 Release 有多个 IPA，可指定名字包含的关键词；留空不会任意选择有歧义的 IPA
+      placeholder: sideloaded-Twitter_
+  - type: dropdown
+    id: pre
+    attributes:
+      label: 包含预发行版
+      options:
+        - "否"
+        - "是"
+    validations:
+      required: true
